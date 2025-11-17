@@ -1,0 +1,262 @@
+/* style.css - Elegante, Festivo e Centralizado */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;800&display=swap');
+
+:root{
+  /* Paleta Elegante (Ouro, Branco Quente, Vinho/Púrpura) */
+  --accent: #D4AF37; /* Ouro */
+  --bg: #FFF8F0;    /* Fundo Claro e Quente */
+  --card: #FFFFFF;
+  --text: #4A0033;  /* Vinho/Bordô escuro */
+  --muted: #8C4F6C; /* Púrpura discreto */
+  --radius: 12px;
+  
+  /* Fonte Mais Clássica e Feminina */
+  --font-serif: "Playfair Display", Georgia, serif; 
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* Base */
+*{box-sizing:border-box}
+body{
+  font-family:var(--font-sans); 
+  color:var(--text); 
+  background:var(--bg); 
+  margin:0; 
+  padding:0
+}
+.container{max-width:1100px; margin:0 auto; padding:1rem}
+
+/* Header (Cabeçalho do Site) - CENTRALIZADO */
+.site-header{
+  background:var(--card); 
+  border-bottom:1px solid #f0e6e6; 
+  padding:1rem 0; 
+}
+.site-header .container{
+  display:flex; 
+  flex-direction:column; 
+  align-items:center; 
+  gap: 0.75rem; 
+}
+.site-header h1{
+  margin:0; 
+  font-size:1.5rem; 
+  color:var(--accent); 
+  font-family:var(--font-serif);
+  font-weight:700;
+  letter-spacing: 1px;
+  text-align: center; 
+}
+.site-header nav{
+  text-align: center; 
+}
+.site-header nav a{
+  margin:0 0.75rem; 
+  text-decoration:none; 
+  color:var(--muted);
+  transition: color 0.3s;
+}
+.site-header nav a:hover {
+  color: var(--accent);
+}
+
+/* Footer (Rodapé) */
+.site-footer{
+  padding:1rem 0; 
+  text-align:center; 
+  color:var(--muted); 
+  border-top:1px solid #f0e6e6; 
+  margin-top:2rem
+}
+
+/* Títulos das Seções */
+section h2 {
+    text-align: center; 
+    margin-top: 2rem;
+    margin-bottom: 1.5rem;
+    font-size: 2.2rem; 
+    color: var(--text);
+    font-family: var(--font-serif);
+    border-bottom: 3px solid var(--accent); 
+    padding-bottom: 5px;
+    display: block; 
+    width: auto; 
+    letter-spacing: 1.5px;
+}
+
+/* Tabela (Painel Administrativo) */
+.table{
+    width:100%; 
+    border-collapse:collapse; 
+    margin-top:1.5rem;
+    background: var(--card); 
+    border-radius: var(--radius);
+    overflow: hidden; 
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+.table th,.table td{
+    padding:.8rem 1rem; 
+    border:1px solid #f0e6e6; 
+    text-align:left; 
+    font-size: 0.95rem;
+}
+.table thead th {
+    background-color: #fce4ec; 
+    color: var(--text);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+}
+.table tbody tr:nth-child(even) {
+    background-color: #fffaf0; 
+}
+.table tbody tr:hover {
+    background-color: #fcecfc; 
+}
+.table td:last-child {
+    white-space: nowrap; 
+}
+
+/* Botões de Ação na Tabela */
+.btn-edit {
+    display:inline-block; 
+    padding:.3rem .6rem; 
+    background: var(--accent); 
+    color: #fff; 
+    border-radius:6px; 
+    text-decoration:none;
+    font-size: 0.9rem;
+    margin-right: 5px;
+    transition: background 0.2s;
+}
+.btn-edit:hover {
+    background: #FFD700; 
+}
+.btn-danger {
+    background:#A52A2A; 
+    color:#fff; 
+    border:none; 
+    cursor:pointer;
+    padding:.3rem .6rem; 
+    border-radius:6px;
+    font-size: 0.9rem;
+    transition: background 0.2s;
+}
+.btn-danger:hover {
+    background: #8B0000;
+}
+
+/* Layout de Produtos (Grid) */
+.grid{
+  display:grid; 
+  grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); 
+  gap:1.5rem; 
+}
+.card{
+  background:var(--card); 
+  border-radius:var(--radius); 
+  box-shadow:0 8px 20px rgba(0,0,0,0.08); 
+  overflow:hidden; 
+  display:flex; 
+  flex-direction:column;
+  transition: transform 0.3s;
+}
+.card:hover {
+  transform: translateY(-5px); 
+}
+.card-img{
+  height:200px; 
+  display:flex; 
+  align-items:center; 
+  justify-content:center; 
+  background:#f9f9f9
+}
+.card-img img{max-width:100%; max-height:100%; object-fit:contain}
+.no-img{color:var(--muted); font-style: italic;}
+.card-body{
+  padding:1rem;
+  text-align: center; 
+}
+.card-body h3{
+  margin:0 0 .5rem 0; 
+  font-size:1.2rem; 
+  font-family:var(--font-serif);
+  color:var(--text);
+}
+.categoria{font-size:0.9rem; color:var(--muted); margin-bottom: 0.5rem;}
+.descricao{font-size: 0.95rem; color: #555;}
+.preco{
+  font-weight:800; 
+  margin-top:.75rem;
+  color:var(--accent); 
+  font-size: 1.1rem;
+}
+.estoque {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 0.25rem;
+}
+
+
+/* --- CORREÇÃO DO FORMULÁRIO --- */
+.form-grid {
+    display: grid;
+    /* Alinha Preço, Estoque e Categoria em 3 colunas */
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 1.5rem; 
+    margin-bottom: 1rem;
+}
+/* Estilo padrão de formulário */
+form label{display:block; margin-bottom:.75rem; font-weight: 500;}
+form input[type="text"], 
+form input[type="number"], 
+form textarea, 
+form select {
+  width:100%; 
+  padding:.6rem; 
+  border-radius:8px; 
+  border:1px solid #e0e0e0;
+  color: var(--text);
+  background-color: #fff;
+  transition: border-color 0.3s;
+}
+form input:focus, form textarea:focus, form select:focus {
+    border-color: var(--accent);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.1);
+}
+form button{
+  background:var(--accent); 
+  color:#fff; 
+  border:none; 
+  padding:.8rem 1.5rem; 
+  border-radius:8px; 
+  cursor:pointer;
+  font-weight: 600;
+  transition: opacity 0.3s, background 0.3s;
+}
+form button:hover {
+    opacity: 0.9;
+    background: #FFD700; 
+    color: var(--text);
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+    .form-grid {
+        /* Em telas menores, os campos ficam em uma coluna */
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+}
+@media (max-width:600px){
+  .site-header .container{
+    flex-direction:column; 
+    gap:.5rem; 
+    align-items:center; 
+  }
+  .site-header nav {width: 100%; text-align: center;}
+  .site-header nav a {margin: 0 0.5rem;}
+}
